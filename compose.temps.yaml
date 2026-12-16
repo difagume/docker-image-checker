@@ -17,6 +17,8 @@ services:
   image-checker:
     image: difagume/image-checker:latest
     container_name: image-checker
+    ports:
+      - "3000:3000"
     # user: "1001:988"
     restart: always
     volumes: 
