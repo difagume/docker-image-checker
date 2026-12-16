@@ -3,8 +3,8 @@ services:
     image: tecnativa/docker-socket-proxy:v0.4.2
     container_name: docker-proxy
     restart: always
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    #volumes:
+    #  - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - CONTAINERS=1 # Permite listar y ver info de contenedores
       - IMAGES=1     # Permite listar imágenes
