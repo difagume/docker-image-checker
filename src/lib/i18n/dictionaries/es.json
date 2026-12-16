@@ -11,7 +11,7 @@
 		}
 	},
 	"dashboard": {
-		"title": "Docker Image Checker",
+		"title": "Docker Image Checker (Temps)",
 		"description": "Supervisa tus contenedores y el estado de sus imágenes.",
 		"noContainers": "No se encontraron contenedores. Asegúrate de que Docker esté ejecutándose y el socket sea accesible.",
 		"selectCategory": "Selecciona una categoría arriba para filtrar los contenedores.",
