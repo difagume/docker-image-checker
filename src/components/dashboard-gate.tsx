@@ -1,4 +1,4 @@
-import { updateTag } from 'next/cache'
+import { io, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { checkAuth, logout } from '@/actions/auth'
@@ -18,6 +18,7 @@ import { getLocale } from '@/lib/i18n/get-locale'
  * does not block the header.
  */
 export async function DashboardGate() {
+	await io()
 	const [auth, locale] = process.env.AUTH_HTPASSWD
 		? await Promise.all([checkAuth(), getLocale()])
 		: [null, await getLocale()]
