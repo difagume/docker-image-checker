@@ -13,6 +13,7 @@
 		"audit": "bun audit",
 		"audit:fix": "bun audit fix",
 		"test": "vitest run",
+		"typecheck": "bun check --no-script",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write ."
