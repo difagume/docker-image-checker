@@ -1,0 +1,42 @@
+services:
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:v0.4.2
+    container_name: docker-proxy
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - CONTAINERS=1 # Permite listar y ver info de contenedores
+      - IMAGES=1     # Permite listar imágenes
+      - POST=1       # Permite hacer pull de imágenes
+      - INFO=1      # <-- GET /info para el panel de datos del host
+      - VERSION=1   # <-- GET /version, lo usa docker-modem en algunos flujos
+    networks:
+      - docker-internal
+
+  image-checker:
+    image: difagume/image-checker:latest
+    container_name: image-checker
+    ports:
+      - "3000:3000"
+    # user: "1001:988"
+    restart: always
+    volumes: 
+      - dic-data:/app/data
+    environment:
+      - DOCKER_HOST=tcp://docker-proxy:2375
+      - TZ=${TZ}
+      - AUTH_SESSION_PASSWORD=${AUTH_SESSION_PASSWORD}
+      - AUTH_HTPASSWD=${AUTH_HTPASSWD}
+      - GITHUB_GHCR_TOKEN=${GITHUB_GHCR_TOKEN}
+    depends_on:
+      - docker-proxy
+    networks:
+      - docker-internal
+
+volumes:
+  dic-data:
+  
+networks:
+  docker-internal:
+    driver: bridge
