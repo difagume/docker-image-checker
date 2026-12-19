@@ -1,4 +1,18 @@
 services:
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    restart: unless-stopped
+    volumes:
+      - /run/kiri/docker.sock:/var/run/docker.sock
+    environment:
+      - CONTAINERS=1
+      - IMAGES=1
+      - POST=1
+      - INFO=1
+      - VERSION=1
+    networks:
+      - docker-internal
+
   dashboard:
     build: .
     user: "1001:0" # nextjs + grupo del socket (root) para poder leer Docker
@@ -6,10 +20,14 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./notifications-data:/app/data  # Persistent storage
     environment:
       - NODE_ENV=production
+      - DOCKER_HOST=tcp://docker-proxy:2375
+      - TZ=${TZ}
+      - AUTH_SESSION_PASSWORD=${AUTH_SESSION_PASSWORD}
+      - AUTH_HTPASSWD=${AUTH_HTPASSWD}
+      - GITHUB_GHCR_TOKEN=${GITHUB_GHCR_TOKEN}
       # --- Autenticación (opcional) ---
       # Si no se define AUTH_HTPASSWD, la autenticación está desactivada.
       # Formato: username:$apr1$salt$hash  (en un bloque environment: usa $$ para el símbolo $,
@@ -44,3 +62,11 @@ services:
       # --- Proveedor: Discord (opcional) ---
       # - DISCORD_ENABLED=true
       # - DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+    depends_on:
+      - docker-proxy
+    networks:
+      - docker-internal
+
+networks:
+  docker-internal:
+    driver: bridge
