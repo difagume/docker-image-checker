@@ -29,6 +29,8 @@
 		"@bprogress/next": "^3.2.12",
 		"@bprogress/react": "^1.2.7",
 		"@number-flow/react": "^0.6.2",
+		"@opentelemetry/api": "^1.10.0",
+		"@vercel/otel": "^2.3.0",
 		"bcryptjs": "^3.0.3",
 		"class-variance-authority": "^0.7.1",
 		"cn": "^0.5.2",
